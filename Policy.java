@@ -4,12 +4,8 @@ public class Policy
 {
   private int policyNumber;
   private String providerName;
-  private String firstName;
-  private String lastName;
-  private int age;
-  private String smokingStatus;
-  private double height;
-  private double weight;
+  private PolicyHolder policyHolder;
+  private static int policyCount = 0;
   
   // constructor w/ no arguments
   
@@ -17,26 +13,18 @@ public class Policy
   {
     policyNumber = 0;
     providerName = "";
-    firstName = "";
-    lastName = "";
-    age = 0;
-    smokingStatus = "";
-    height = 0.0;
-    weight = 0.0;
+    policyHolder = new PolicyHolder();
+    policyCount++;
   }
   
   // constructor w/ arguments
   
-  public Policy(int policyNumber, String providerName, String firstName, String lastName, int age, String smokingStatus, double height, double weight)
+  public Policy(int policyNumber, String providerName, PolicyHolder policyHolder)
   {
      this.policyNumber = policyNumber;
      this.providerName = providerName;
-     this.firstName = firstName;
-     this.lastName = lastName;
-     this.age = age;
-     this.smokingStatus = smokingStatus;
-     this.height = height;
-     this.weight = weight;
+     this.policyHolder = policyHolder;
+     policyCount++;
   }
   
   // getters
@@ -55,34 +43,14 @@ public class Policy
     return providerName;
   }
   
-  public String getFirstName()
+  public PolicyHolder getPolicyHolder()
   {
-   return firstName;
+    return policyHolder;
   }
   
-  public String getLastName()
+  public static int getPolicyCount()
   {
-   return lastName;
-  }
-  
-  public int getAge()
-  {
-   return age;
-  }
-  
-  public String getSmokingStatus()
-  {
-   return smokingStatus;
-  }
-  
-  public double getHeight()
-  {
-   return height;
-  }
-  
-  public double getWeight()
-  {
-   return weight;
+    return policyCount;
   }
   
   // setters
@@ -102,46 +70,12 @@ public class Policy
    this.providerName = providerName;
   }
   
-  public void setFirstName(String firstName)
+  public void setPolicyHolder(PolicyHolder policyHolder)
   {
-   this.firstName = firstName;
+   this.policyHolder = policyHolder;
   }
   
-  public void setLastName(String lastName)
-  {
-   this.lastName = lastName;
-  }
-  
-  public void setAge(int age)
-  {
-   this.age = age;
-  }
-  
-  public void setSmokingStatus(String smokingStatus)
-  {
-   this.smokingStatus = smokingStatus;
-  }
-  
-  public void setHeight(double height)
-  {
-   this.height = height;
-  }
-  
-  public void setWeight(double weight)
-  {
-   this.weight = weight;
-  }
-  
-  /**
-     Calculates the policyholder's BMI
-     @return the policyholder's BMI
-  */
-  
-  public double calculateBMI()
-  {
-    return (weight * 703) / (height * height);
-  }
-  
+    
   /**
      Calculates the policy price.
      @return the policy price
@@ -151,24 +85,31 @@ public class Policy
   {
     double price  = 600.0;
     
-    if (age > 50)
+    if (policyHolder.getAge() > 50)
     {
       price += 75;
     }
     
-    if (smokingStatus.equalsIgnoreCase("smoker"))
+    if (policyHolder.getSmokingStatus().equalsIgnoreCase("smoker"))
     {
       price += 100;
     }
     
-    if (calculateBMI() > 35)
+    if (policyHolder.calculateBMI() > 35)
     {
-      price += (calculateBMI() - 35) * 20;
+      price += (policyHolder.calculateBMI() - 35) * 20;
     }
     
     return price;
-  }
+   }
   
-
+  @Override
+  public String toString()
+  {
+   return "Policy Number: " + policyNumber + "\n" +
+          "Provider Name: " + providerName + "\n" +
+          policyHolder.toString() + "\n" +
+          "Policy Price: $" + String.format("%.2f", calculatePolicyPrice());
+  }
 
 }

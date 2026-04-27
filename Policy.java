@@ -40,6 +40,11 @@ public class Policy
   }
   
   // getters
+  /**
+    Returns the policy number
+    @return the policy number
+  */
+  
   public int getPolicyNumber()
   {
    return policyNumber;
@@ -82,6 +87,11 @@ public class Policy
   
   // setters
   
+  /**
+     Sets the policy number
+     @param policyNumber the policy number
+  */
+  
   public void setPolicyNumber(int policyNumber)
   {
     this.policyNumber = policyNumber;
@@ -122,10 +132,20 @@ public class Policy
    this.weight = weight;
   }
   
+  /**
+     Calculates the policyholder's BMI
+     @return the policyholder's BMI
+  */
+  
   public double calculateBMI()
   {
     return (weight * 703) / (height * height);
   }
+  
+  /**
+     Calculates the policy price.
+     @return the policy price
+  */
   
   public double calculatePolicyPrice()
   {

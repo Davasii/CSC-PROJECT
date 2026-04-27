@@ -1,12 +1,18 @@
 // demo class 
 
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Project_Jose_Lopez
 {
-  public static void main(String[] args)
+  public static void main(String[] args) throws IOException
   {
-    Scanner keyboard = new Scanner(System.in);
+    File file = new File("PolicyInformation.txt");
+    Scanner input = new Scanner(file);  // old code: Scanner input = new Scanner(System.in);
+    
+    ArrayList<Policy> policies = new ArrayList<>();
     
     int policyNumber;
     String providerName;
